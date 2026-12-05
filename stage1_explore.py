@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.io import loadmat
 
-# --- 1. Load the Hyperspectral Cube & Ground Truth ---
+# 1. Load the Hyperspectral Cube & Ground Truth
 # Auto-detect the data key inside the .mat file (ignores __header__, etc.)
 cube_dict = loadmat('Indian_pines.mat')
 cube_key = [k for k in cube_dict.keys() if not k.startswith('__')][0]
@@ -16,14 +16,14 @@ print(f"Data Cube Shape (Height, Width, Bands): {cube.shape}")
 print(f"Ground Truth Shape: {gt.shape}")
 print(f"Unique Classes (0 = background): {np.unique(gt)}")
 
-# --- 2. Build a False-Color RGB Image (NIR, Red, Green -> Bands 50, 27, 17) ---
+# 2. Build a False-Color RGB Image (NIR, Red, Green -> Bands 50, 27, 17)
 rgb = cube[:, :, [50, 27, 17]]
 
 # Percentile stretch (2% to 98%) so the image looks bright and clear
 p2, p98 = np.percentile(rgb, (2, 98))
 rgb_norm = np.clip((rgb - p2) / (p98 - p2), 0, 1)
 
-# --- 3. Plot False-Color Image & Ground Truth Map ---
+# 3. Plot False-Color Image & Ground Truth Map
 fig, axes = plt.subplots(1, 2, figsize=(11, 5))
 
 axes[0].imshow(rgb_norm)
@@ -38,7 +38,7 @@ plt.colorbar(im, ax=axes[1], fraction=0.046, pad=0.04)
 plt.tight_layout()
 plt.show()
 
-# --- 4. Plot Mean Spectral Signatures of 4 Different Classes ---
+# 4. Plot Mean Spectral Signatures of 4 Different Classes
 class_names = {
     2: "Corn-notill",
     6: "Grass-trees",
